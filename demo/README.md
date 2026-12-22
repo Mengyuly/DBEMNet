@@ -9,27 +9,27 @@ This directory bundles **8 real public-benchmark test patches** (`731 KB` total)
 
 ## Usage
 
-From the repository root:
+From the repository root (after downloading the trained `.pth` weights from [GitHub Releases (`v1.0`)](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0)):
 
 ```bash
-# 1. Auto-detect checkpoints placed in ./checkpoints/ and generate metrics + 5-column visual PNGs
+# 1. Auto-detect .pth checkpoints placed in the repository root and generate metrics + 5-column visual PNGs
 python demo/run_demo.py
 
 # 2. Run on a specific sample subset with an explicit checkpoint
 python demo/run_demo.py \
     --dataset FHAPD_JS \
-    --ckpt ./checkpoints/DBEMNET_FHAPD_JS.pth \
+    --ckpt ./DBEMNET_FHAPD_JS.pth \
     --output-dir ./demo/outputs
 
 python demo/run_demo.py \
     --dataset MAENet_UAV_Dataset_2 \
-    --ckpt ./checkpoints/DBEMNET_MAENET_UAV_DATASET_2.pth \
+    --ckpt ./DBEMNET_MAENET_UAV_DATASET_2.pth \
     --output-dir ./demo/outputs
 
 # 3. Or run the main benchmark evaluator directly on either sample folder
 python evaluate.py \
     --data-root ./demo/FHAPD_JS \
-    --ckpt ./checkpoints/DBEMNET_FHAPD_JS.pth
+    --ckpt ./DBEMNET_FHAPD_JS.pth
 ```
 
 Outputs saved under `demo/outputs/`:

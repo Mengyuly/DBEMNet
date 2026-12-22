@@ -22,7 +22,7 @@ pip install -r fullscene_vector_eval/requirements-gis.txt
 # Option A: Seamless inference over an entire RGB GeoTIFF orthomosaic
 python fullscene_vector_eval/infer_fullscene_seamless.py \
     --image-tif /path/to/orthomosaic.tif \
-    --ckpt ./checkpoints/DBEMNET_JAPD.pth \
+    --ckpt ./DBEMNET_JAPD.pth \
     --output-dir ./outputs/fullscene \
     --prefix dbemnet
 
@@ -33,7 +33,7 @@ python fullscene_vector_eval/infer_fullscene_seamless.py \
     --x-offset-px 0 \
     --y-offset-px 0 \
     --export-tile-gt \
-    --ckpt ./checkpoints/DBEMNET_JAPD.pth \
+    --ckpt ./DBEMNET_JAPD.pth \
     --output-dir ./outputs/fullscene \
     --prefix dbemnet
 ```

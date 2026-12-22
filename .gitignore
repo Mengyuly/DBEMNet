@@ -1,5 +1,5 @@
-# Trained checkpoints (>100 MB each; hosted as uncompressed assets on GitHub Releases)
-/checkpoints/*.pth
+# Trained checkpoints (>100 MB each; hosted on GitHub Releases v1.0)
+*.pth
 
 # Local dataset, weights, and experiment output directories
 /data/

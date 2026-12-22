@@ -22,14 +22,10 @@ Official PyTorch implementation, trained model checkpoints, evaluation scripts, 
 ├── evaluate.py                                # Unified FP32 evaluation script (7 core metrics, BG-FPR, multi-seed Mean±SD)
 ├── requirements.txt                           # Python package dependencies
 ├── LICENSE                                    # MIT License
+├── CITATION.cff                               # Citation metadata for GitHub & Zenodo DOI archiving
 ├── configs/
 │   └── dinov3-convnext-tiny/
 │       └── config.json                        # ConvNeXt-Tiny architecture config for offline checkpoint loading
-├── checkpoints/
-│   ├── README.md                              # Checkpoint download links (GitHub Release v1.0.0), MD5s & metrics
-│   ├── DBEMNET_JAPD.pth                       # Trained DBEMNet checkpoint on JAPD (Release v1.0.0)
-│   ├── DBEMNET_FHAPD_JS.pth                   # Trained DBEMNet checkpoint on FHAPD_JS (Release v1.0.0)
-│   └── DBEMNET_MAENET_UAV_DATASET_2.pth       # Trained DBEMNet checkpoint on MAENet UAV Dataset 2 (Release v1.0.0)
 ├── demo/                                      # Out-of-the-box sample patches & 5-column visual demo (<1 MB)
 │   ├── README.md
 │   ├── run_demo.py                            # One-click evaluation & multi-task visualization script
@@ -74,9 +70,19 @@ Python `>= 3.10` with PyTorch `>= 2.4` and `transformers >= 4.56.0` (required fo
 pip install -r requirements.txt
 ```
 
+### Trained Model Checkpoints ([GitHub Release `v1.0`](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0))
+
+Representative trained **DBEMNet (`31,515,384` parameters = `31.515 M`)** `.pth` checkpoints across all three benchmark datasets (`120.37 MiB` each, pure `state_dict`) are hosted on [**GitHub Releases (`v1.0`)**](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0):
+
+| Checkpoint Asset (`Release v1.0`) | Benchmark Dataset | GSD | Test Patches | F1 (%) ↑ | IoU (%) ↑ | Fbdy (%) ↑ | HD95 (px) ↓ | GOC ↓ | GUC ↓ | GTC ↓ | MD5 Checksum |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [`DBEMNET_JAPD.pth`](https://github.com/Mengyuly/DBEMNet/releases/download/v1.0/DBEMNET_JAPD.pth) | `JAPD` (bg-inclusive test set) | 0.10 m | 9,387 | 92.51 | 86.06 | 41.62 | 44.03 | 0.0773 | 0.1042 | 0.1010 | `5929f2b3b635b2815d021996cca7fa00` |
+| [`DBEMNET_FHAPD_JS.pth`](https://github.com/Mengyuly/DBEMNet/releases/download/v1.0/DBEMNET_FHAPD_JS.pth) | `FHAPD_JS` | 1.0 m | 870 | 91.01 | 83.50 | 81.97 | 20.57 | 0.0504 | 0.3883 | 0.2915 | `951d9d5d266a4dc7e0b50183d52a2dc1` |
+| [`DBEMNET_MAENET_UAV_DATASET_2.pth`](https://github.com/Mengyuly/DBEMNet/releases/download/v1.0/DBEMNET_MAENET_UAV_DATASET_2.pth) | `MAENet_UAV_Dataset_2` | 2.92 cm | 5,908 | 95.22 | 90.88 | 47.17 | 56.47 | 0.0456 | 0.0768 | 0.0742 | `b575dc3c80fc6873d2c09b37078a604c` |
+
 ### Quick-Start Out-of-the-Box Verification (No Full Dataset Download Needed)
 
-1. Download the trained `.pth` checkpoints (`DBEMNET_FHAPD_JS.pth`, `DBEMNET_MAENET_UAV_DATASET_2.pth`, and `DBEMNET_JAPD.pth`) from [**GitHub Releases (`v1.0.0`)**](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0.0) and place them into `checkpoints/` (see [`checkpoints/README.md`](checkpoints/README.md)).
+1. Download `DBEMNET_FHAPD_JS.pth` and/or `DBEMNET_MAENET_UAV_DATASET_2.pth` from [**GitHub Releases (`v1.0`)**](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0) into the repository root (or pass `--ckpt /path/to/checkpoint.pth`).
 2. Eight public test patches (`4` from `FHAPD_JS` and `4` from `MAENet_UAV_Dataset_2`, `< 1 MB` total) are bundled under `demo/` so checkpoint loading, 7-metric evaluation, and 3-branch multi-task predictions (`Mask`, `Boundary`, `Signed Distance`) can be verified immediately in a few seconds:
 
 ```bash
@@ -129,13 +135,13 @@ Evaluating a trained DBEMNet `.pth` checkpoint requires **no separate DINOv3 pre
 ```bash
 python evaluate.py \
     --data-root ./data/FHAPD_JS \
-    --ckpt ./checkpoints/DBEMNET_FHAPD_JS.pth \
+    --ckpt ./DBEMNET_FHAPD_JS.pth \
     --output-md ./outputs/fhapd_js_eval.md \
     --output-json ./outputs/fhapd_js_eval.json
 
 python evaluate.py \
     --data-root ./data/MAENet_UAV_Dataset_2 \
-    --ckpt ./checkpoints/DBEMNET_MAENET_UAV_DATASET_2.pth \
+    --ckpt ./DBEMNET_MAENET_UAV_DATASET_2.pth \
     --output-md ./outputs/maenet_uav2_eval.md \
     --output-json ./outputs/maenet_uav2_eval.json
 ```

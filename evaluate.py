@@ -15,7 +15,7 @@ Computes all 7 evaluation metrics reported in Manuscript Section 2.4 in a single
 Examples:
     python evaluate.py \
         --data-root ./data/FHAPD_JS \
-        --ckpt ./checkpoints/DBEMNET_FHAPD_JS.pth \
+        --ckpt ./DBEMNET_FHAPD_JS.pth \
         --output-md ./outputs/fhapd_js_eval.md \
         --output-json ./outputs/fhapd_js_eval.json
 """

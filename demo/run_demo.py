@@ -14,7 +14,7 @@ Examples:
 
     python demo/run_demo.py \
         --dataset FHAPD_JS \
-        --ckpt ./checkpoints/DBEMNET_FHAPD_JS.pth \
+        --ckpt ./DBEMNET_FHAPD_JS.pth \
         --output-dir ./demo/outputs
 """
 
@@ -53,16 +53,17 @@ from models import (
 cv2.setNumThreads(0)
 
 
-def auto_discover_checkpoint(dataset_name: str, ckpt_dir: Path) -> Path | None:
-    if not ckpt_dir.is_dir():
-        return None
-    pths = sorted(ckpt_dir.glob("*.pth"))
+def auto_discover_checkpoint(dataset_name: str, search_dirs: list[Path]) -> Path | None:
+    pths: list[Path] = []
+    for d in search_dirs:
+        if d.is_dir():
+            pths.extend(sorted(d.glob("*.pth")))
     if not pths:
         return None
     key_tokens = (
-        ("fhapd", "js", "new_js")
+        ("fhapd", "js")
         if dataset_name.lower().startswith("fhapd")
-        else ("maenet", "uav", "2classes")
+        else ("maenet", "uav")
     )
     for p in pths:
         low = p.name.lower()
@@ -257,7 +258,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     device = torch.device(args.device if args.device else ("cuda:0" if torch.cuda.is_available() else "cpu"))
-    ckpt_dir = REPO_ROOT / "checkpoints"
+    search_dirs = [REPO_ROOT, REPO_ROOT / "checkpoints"]
 
     if args.ckpt is not None:
         resolved = resolve_checkpoint_path(args.ckpt)
@@ -276,17 +277,20 @@ def main() -> int:
         else [args.dataset]
     )
     ran_any = False
-    all_pths = sorted(ckpt_dir.glob("*.pth")) if ckpt_dir.is_dir() else []
+    all_pths: list[Path] = []
+    for d in search_dirs:
+        if d.is_dir():
+            all_pths.extend(sorted(d.glob("*.pth")))
     if not all_pths:
         raise FileNotFoundError(
-            f"No .pth checkpoints found in {ckpt_dir}. Place a trained DBEMNet checkpoint in ./checkpoints/ "
-            "or pass `--ckpt /path/to/checkpoint.pth`."
+            "No .pth checkpoints found in the repository root. Download a trained DBEMNet checkpoint from "
+            "GitHub Releases (v1.0) or pass `--ckpt /path/to/checkpoint.pth`."
         )
 
     for ds_name in candidate_datasets:
-        matched = auto_discover_checkpoint(ds_name, ckpt_dir)
+        matched = auto_discover_checkpoint(ds_name, search_dirs)
         if args.dataset in {"auto", None}:
-            key_tokens = ("fhapd", "js", "new_js") if ds_name == "FHAPD_JS" else ("maenet", "uav", "2classes")
+            key_tokens = ("fhapd", "js") if ds_name == "FHAPD_JS" else ("maenet", "uav")
             if matched is not None and any(tok in matched.name.lower() for tok in key_tokens):
                 run_single_dataset_demo(ds_name, matched, device, args.output_dir.resolve())
                 ran_any = True

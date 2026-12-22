@@ -20,7 +20,7 @@ Supports two spatial domain modes:
 Example:
     python fullscene_vector_eval/infer_fullscene_seamless.py \
         --image-tif /path/to/orthomosaic.tif \
-        --ckpt ./checkpoints/DBEMNET_JAPD.pth \
+        --ckpt ./DBEMNET_JAPD.pth \
         --output-dir ./outputs/fullscene \
         --prefix dbemnet
 """
