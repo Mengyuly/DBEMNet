@@ -1,0 +1,91 @@
+{
+  "dataset": "MAENet_UAV_Dataset_2_demo (4 patches)",
+  "split": "test",
+  "evaluated_at": "2026-12-22T23:26:26+08:00",
+  "runs": [
+    {
+      "checkpoint_name": "DBEMNET_MAENET_UAV_DATASET_2.pth",
+      "checkpoint_sha256": "a63e64c4ecd3c0cc10443dab087a0ec17dc861a52bd685cec9a71f006f3968fd",
+      "total_params": 31515384,
+      "evaluated_at": "2026-12-22T23:26:26+08:00",
+      "all_tiles": {
+        "n_images": 4,
+        "tp": 173881,
+        "fp": 18977,
+        "fn": 6417,
+        "tn": 62869,
+        "precision": 0.9016011780688382,
+        "recall": 0.9644089230052468,
+        "f1": 0.9319480324582748,
+        "iou": 0.8725680592146531,
+        "oa": 0.9031295776367188,
+        "fbdy": 0.4222708437923826,
+        "fbdy_completeness": 0.36044362292051757,
+        "fbdy_correctness": 0.5097001763668431,
+        "hd95": 77.36289362808691,
+        "hd95_valid_images": 4,
+        "hd95_skipped_images": 0,
+        "goc": 0.03251804398583356,
+        "guc": 0.3052401248587043,
+        "gtc": 0.22648317035460036,
+        "object_4cc": {
+          "goc": 0.03251804398583356,
+          "guc": 0.3052401248587043,
+          "gtc": 0.22648317035460036,
+          "pred_objects": 9,
+          "gt_objects": 15
+        },
+        "object_8cc": {
+          "goc": 0.03249220015093607,
+          "guc": 0.29050389405676713,
+          "gtc": 0.2160644746486171,
+          "pred_objects": 9,
+          "gt_objects": 14
+        }
+      },
+      "farmland_only": {
+        "n_images": 4,
+        "tp": 173881,
+        "fp": 18977,
+        "fn": 6417,
+        "tn": 62869,
+        "precision": 0.9016011780688382,
+        "recall": 0.9644089230052468,
+        "f1": 0.9319480324582748,
+        "iou": 0.8725680592146531,
+        "oa": 0.9031295776367188,
+        "fbdy": 0.4222708437923826,
+        "fbdy_completeness": 0.36044362292051757,
+        "fbdy_correctness": 0.5097001763668431,
+        "hd95": 77.36289362808691,
+        "hd95_valid_images": 4,
+        "hd95_skipped_images": 0,
+        "goc": 0.03251804398583356,
+        "guc": 0.3052401248587043,
+        "gtc": 0.22648317035460036,
+        "object_4cc": {
+          "goc": 0.03251804398583356,
+          "guc": 0.3052401248587043,
+          "gtc": 0.22648317035460036,
+          "pred_objects": 9,
+          "gt_objects": 15
+        },
+        "object_8cc": {
+          "goc": 0.03249220015093607,
+          "guc": 0.29050389405676713,
+          "gtc": 0.2160644746486171,
+          "pred_objects": 9,
+          "gt_objects": 14
+        }
+      },
+      "background_only": {
+        "n_tiles": 0,
+        "exact_zero_tiles": 0,
+        "exact_zero_rate": 0.0,
+        "fp_pixels": 0,
+        "total_pixels": 0,
+        "fpr": 0.0
+      }
+    }
+  ]
+}

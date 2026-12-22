@@ -1,0 +1,20 @@
+# Trained checkpoints (>100 MB each; hosted as uncompressed assets on GitHub Releases)
+/checkpoints/*.pth
+
+# Local dataset, weights, and experiment output directories
+/data/
+/weights/
+/runs/
+/outputs/
+
+# Python / PyTorch caches
+__pycache__/
+*.py[cod]
+*$py.class
+.torch_cache/
+
+# Local archives and OS metadata
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db

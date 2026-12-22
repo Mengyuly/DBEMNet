@@ -1,0 +1,55 @@
+{
+  "dataset_name": "FHAPD_JS",
+  "reference": "Zhao et al. (2025), Fine-grained High-resolution Agricultural Parcel Dataset (FHAPD) - Jiangsu (JS) subset, GaoFen-2 1.0 m RGB imagery",
+  "patch_size": [
+    256,
+    256
+  ],
+  "image_format": "256x256 RGB PNG",
+  "label_format": "256x256 8-bit binary PNG (0=background, 255=agricultural parcel)",
+  "directory_layout": "{split}/image/*.png and {split}/image_label/*.png",
+  "spatial_split_protocol": {
+    "description": "Strict spatially independent block/sub-region partition across the 4 Jiangsu sub-regions (JS1-JS4) preventing sliding-window overlap leakage.",
+    "train_regions": [
+      "JS2 (all 1,166 patches)",
+      "JS3 (all 1,245 patches)"
+    ],
+    "val_regions": [
+      "JS1 northern block: row indices 0..13 (y <= 2303, 461 patches)"
+    ],
+    "test_regions": [
+      "JS1 southern block: row indices 14..27 (y >= 2431, 462 patches)",
+      "JS4 (all 408 patches)"
+    ],
+    "js1_boundary_rule": {
+      "total_js1_rows": 28,
+      "val_rows": "0..13 (y <= 2303, 14 rows)",
+      "test_rows": "14..27 (y >= 2431, 14 rows)",
+      "dropped_tiles": 0
+    }
+  },
+  "counts": {
+    "train": 2411,
+    "val": 461,
+    "test": 870,
+    "total": 3742
+  },
+  "counts_by_region": {
+    "train": {
+      "JS2": 1166,
+      "JS3": 1245
+    },
+    "val": {
+      "JS1_north": 461
+    },
+    "test": {
+      "JS1_south": 462,
+      "JS4": 408
+    }
+  },
+  "manifest_files": {
+    "train": "train.txt",
+    "val": "val.txt",
+    "test": "test.txt"
+  }
+}

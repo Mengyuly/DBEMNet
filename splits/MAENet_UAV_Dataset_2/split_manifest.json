@@ -1,0 +1,343 @@
+{
+  "dataset_name": "MAENet_UAV_Dataset_2",
+  "reference": "Huan et al. (2022), MAENet Dataset 2 - DJI Phantom 4 RTK 2.92 cm UAV RGB cultivated land dataset (Chongqing, China)",
+  "patch_size": [
+    256,
+    256
+  ],
+  "parent_tile_size": [
+    512,
+    512
+  ],
+  "image_format": "256x256 RGB PNG (lossless 2x2 non-overlapping quadrant crop from 512x512 parents; preserves native 2.92 cm GSD)",
+  "label_format": "256x256 8-bit binary PNG (0=background, 255=cultivated land)",
+  "directory_layout": "{split}/image/*.png and {split}/image_label/*.png",
+  "child_naming": "<scene_id>_<parent_x>_<parent_y>_q{00,01,10,11}.png (q00=TL [0:256,0:256], q01=TR [0:256,256:512], q10=BL [256:512,0:256], q11=BR [256:512,256:512])",
+  "spatial_split_protocol": {
+    "type": "Strict 100% scene-disjoint stratified split across all 18 original large scenes",
+    "train_scenes": [
+      1,
+      4,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16,
+      18,
+      19,
+      21
+    ],
+    "val_scenes": [
+      2,
+      6,
+      15
+    ],
+    "test_scenes": [
+      3,
+      7,
+      14,
+      17
+    ],
+    "size_appearance_clusters": {
+      "cluster_A_warm_11434x13732": {
+        "all": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "train": [
+          1,
+          4
+        ],
+        "val": [
+          2
+        ],
+        "test": [
+          3
+        ]
+      },
+      "cluster_B_green_10786x10623": {
+        "all": [
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "train": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          18,
+          19
+        ],
+        "val": [
+          6,
+          15
+        ],
+        "test": [
+          7,
+          14,
+          17
+        ]
+      },
+      "cluster_C_green_14452x12638": {
+        "all": [
+          21
+        ],
+        "train": [
+          21
+        ],
+        "val": [],
+        "test": []
+      }
+    },
+    "dropped_tiles": 0,
+    "shared_scenes_any_pair": 0,
+    "pixel_overlap_train_vs_val": 0.0,
+    "pixel_overlap_train_vs_test": 0.0,
+    "pixel_overlap_val_vs_test": 0.0,
+    "md5_duplicate_images_across_splits": 0,
+    "quadrant_crop": "2x2 non-overlapping 256x256 stride-256 crop inside each split; all 4 children stay in parent's split; 0 dropped tiles"
+  },
+  "counts_256x256": {
+    "train": 18536,
+    "val": 4612,
+    "test": 5908,
+    "total": 29056
+  },
+  "parent_counts_512x512": {
+    "train": 4634,
+    "val": 1153,
+    "test": 1477,
+    "total": 7264
+  },
+  "ratios": {
+    "train": 0.6379,
+    "val": 0.1587,
+    "test": 0.2033
+  },
+  "farmland_pixel_ratio": {
+    "train": 0.629291,
+    "val": 0.630196,
+    "test": 0.633698
+  },
+  "pure_tile_stats_256x256": {
+    "train": {
+      "zero_fg_tiles": 4429,
+      "full_fg_tiles": 6257,
+      "no_boundary_ratio": 0.5765
+    },
+    "val": {
+      "zero_fg_tiles": 1046,
+      "full_fg_tiles": 1277,
+      "no_boundary_ratio": 0.5037
+    },
+    "test": {
+      "zero_fg_tiles": 1188,
+      "full_fg_tiles": 1350,
+      "no_boundary_ratio": 0.4296
+    }
+  },
+  "counts_by_scene_256x256": {
+    "train": {
+      "1": 2296,
+      "4": 2320,
+      "9": 1504,
+      "10": 1936,
+      "11": 1936,
+      "12": 824,
+      "13": 1676,
+      "16": 1252,
+      "18": 1716,
+      "19": 608,
+      "21": 2468
+    },
+    "val": {
+      "2": 1272,
+      "6": 1404,
+      "15": 1936
+    },
+    "test": {
+      "3": 1716,
+      "7": 1076,
+      "14": 1936,
+      "17": 1180
+    }
+  },
+  "parent_counts_by_scene_512x512": {
+    "train": {
+      "1": 574,
+      "4": 580,
+      "9": 376,
+      "10": 484,
+      "11": 484,
+      "12": 206,
+      "13": 419,
+      "16": 313,
+      "18": 429,
+      "19": 152,
+      "21": 617
+    },
+    "val": {
+      "2": 318,
+      "6": 351,
+      "15": 484
+    },
+    "test": {
+      "3": 429,
+      "7": 269,
+      "14": 484,
+      "17": 295
+    }
+  },
+  "scene_summary": {
+    "1": {
+      "split": "train",
+      "tiles": 574,
+      "estimated_orig_width": 11434,
+      "estimated_orig_height": 13732,
+      "farmland_ratio": 0.547057
+    },
+    "2": {
+      "split": "val",
+      "tiles": 318,
+      "estimated_orig_width": 10012,
+      "estimated_orig_height": 13732,
+      "farmland_ratio": 0.394348
+    },
+    "3": {
+      "split": "test",
+      "tiles": 429,
+      "estimated_orig_width": 11434,
+      "estimated_orig_height": 13732,
+      "farmland_ratio": 0.372444
+    },
+    "4": {
+      "split": "train",
+      "tiles": 580,
+      "estimated_orig_width": 11433,
+      "estimated_orig_height": 13732,
+      "farmland_ratio": 0.375252
+    },
+    "6": {
+      "split": "val",
+      "tiles": 351,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.648666
+    },
+    "7": {
+      "split": "test",
+      "tiles": 269,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.837922
+    },
+    "9": {
+      "split": "train",
+      "tiles": 376,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.460332
+    },
+    "10": {
+      "split": "train",
+      "tiles": 484,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.83303
+    },
+    "11": {
+      "split": "train",
+      "tiles": 484,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.911365
+    },
+    "12": {
+      "split": "train",
+      "tiles": 206,
+      "estimated_orig_width": 9012,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.773577
+    },
+    "13": {
+      "split": "train",
+      "tiles": 419,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.6821
+    },
+    "14": {
+      "split": "test",
+      "tiles": 484,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.868777
+    },
+    "15": {
+      "split": "val",
+      "tiles": 484,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.77176
+    },
+    "16": {
+      "split": "train",
+      "tiles": 313,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.49582
+    },
+    "17": {
+      "split": "test",
+      "tiles": 295,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.441708
+    },
+    "18": {
+      "split": "train",
+      "tiles": 429,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 10623,
+      "farmland_ratio": 0.596998
+    },
+    "19": {
+      "split": "train",
+      "tiles": 152,
+      "estimated_orig_width": 10786,
+      "estimated_orig_height": 6512,
+      "farmland_ratio": 0.188673
+    },
+    "21": {
+      "split": "train",
+      "tiles": 617,
+      "estimated_orig_width": 14452,
+      "estimated_orig_height": 12638,
+      "farmland_ratio": 0.781148
+    }
+  },
+  "manifest_files": {
+    "train_256": "train.txt",
+    "val_256": "val.txt",
+    "test_256": "test.txt",
+    "parent_512_train": "parent_512_train.txt",
+    "parent_512_val": "parent_512_val.txt",
+    "parent_512_test": "parent_512_test.txt"
+  }
+}

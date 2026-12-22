@@ -1,0 +1,91 @@
+{
+  "dataset": "FHAPD_JS_demo (4 patches)",
+  "split": "test",
+  "evaluated_at": "2026-12-22T23:26:24+08:00",
+  "runs": [
+    {
+      "checkpoint_name": "DBEMNET_FHAPD_JS.pth",
+      "checkpoint_sha256": "1c4c20f3d1a03b2819952dac39462091a8ce7ef8dfdf362149777abf60cecca5",
+      "total_params": 31515384,
+      "evaluated_at": "2026-12-22T23:26:24+08:00",
+      "all_tiles": {
+        "n_images": 4,
+        "tp": 150628,
+        "fp": 16495,
+        "fn": 18668,
+        "tn": 76353,
+        "precision": 0.901300239943036,
+        "recall": 0.8897315943672621,
+        "f1": 0.8954785550162149,
+        "iou": 0.8107389486035383,
+        "oa": 0.8658638000488281,
+        "fbdy": 0.7423710057070765,
+        "fbdy_completeness": 0.6259473611685269,
+        "fbdy_correctness": 0.9119991020316534,
+        "hd95": 25.56699788255203,
+        "hd95_valid_images": 4,
+        "hd95_skipped_images": 0,
+        "goc": 0.043294493577246344,
+        "guc": 0.3912627226653423,
+        "gtc": 0.2922257860398598,
+        "object_4cc": {
+          "goc": 0.043294493577246344,
+          "guc": 0.3912627226653423,
+          "gtc": 0.2922257860398598,
+          "pred_objects": 29,
+          "gt_objects": 58
+        },
+        "object_8cc": {
+          "goc": 0.043294493577246344,
+          "guc": 0.3912627226653423,
+          "gtc": 0.2922257860398598,
+          "pred_objects": 29,
+          "gt_objects": 57
+        }
+      },
+      "farmland_only": {
+        "n_images": 4,
+        "tp": 150628,
+        "fp": 16495,
+        "fn": 18668,
+        "tn": 76353,
+        "precision": 0.901300239943036,
+        "recall": 0.8897315943672621,
+        "f1": 0.8954785550162149,
+        "iou": 0.8107389486035383,
+        "oa": 0.8658638000488281,
+        "fbdy": 0.7423710057070765,
+        "fbdy_completeness": 0.6259473611685269,
+        "fbdy_correctness": 0.9119991020316534,
+        "hd95": 25.56699788255203,
+        "hd95_valid_images": 4,
+        "hd95_skipped_images": 0,
+        "goc": 0.043294493577246344,
+        "guc": 0.3912627226653423,
+        "gtc": 0.2922257860398598,
+        "object_4cc": {
+          "goc": 0.043294493577246344,
+          "guc": 0.3912627226653423,
+          "gtc": 0.2922257860398598,
+          "pred_objects": 29,
+          "gt_objects": 58
+        },
+        "object_8cc": {
+          "goc": 0.043294493577246344,
+          "guc": 0.3912627226653423,
+          "gtc": 0.2922257860398598,
+          "pred_objects": 29,
+          "gt_objects": 57
+        }
+      },
+      "background_only": {
+        "n_tiles": 0,
+        "exact_zero_tiles": 0,
+        "exact_zero_rate": 0.0,
+        "fp_pixels": 0,
+        "total_pixels": 0,
+        "fpr": 0.0
+      }
+    }
+  ]
+}
