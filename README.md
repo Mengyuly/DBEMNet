@@ -1,5 +1,9 @@
 # DBEMNet: A DINOv3-Based Boundary-Enhanced Multitask Network for Agricultural Parcel Delineation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25533995.svg)](https://doi.org/10.5281/zenodo.25533995)
+[![Release](https://img.shields.io/badge/Release-v1.0%20(Checkpoints)-blue)](https://github.com/Mengyuly/DBEMNet/releases/tag/v1.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Official PyTorch implementation, trained model checkpoints, evaluation scripts, and spatially independent dataset split manifests for **DBEMNet** (manuscript submitted to MDPI *Agriculture*).
 
 ---

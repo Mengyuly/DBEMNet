@@ -35,6 +35,7 @@ authors:
     given-names: "Ning"
     affiliation: "Beidou Application Development Research Institute"
 version: "1.0"
+doi: "10.5281/zenodo.25533995"
 date-released: "2026-12-22"
 license: "MIT"
 repository-code: "https://github.com/Mengyuly/DBEMNet"
